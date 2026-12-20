@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberline Courier — a beacon-ring flight game</title>
+<meta name="description" content="Pilot the mail plane through glowing beacon rings over a river valley at dawn, dusk and night. Thread every ring, mind fuel and hull, and land back on the home strip.">
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%; overflow: hidden;
+    background: #141a2e; font-family: "Segoe UI", system-ui, sans-serif;
+  }
+  #game { display: block; width: 100vw; height: 100vh; cursor: crosshair; }
+  #fallback {
+    position: fixed; inset: auto 12px 12px 12px; color: #f4ead2;
+    background: rgba(18,22,30,0.85); border: 1px solid rgba(255,179,71,0.5);
+    border-radius: 10px; padding: 10px 14px; font-size: 14px; display: none;
+  }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Emberline Courier flight game canvas"></canvas>
+<div id="fallback">Emberline Courier needs JavaScript and a desktop browser.
+  Fly with the arrow keys or WASD, work the throttle with Shift and Ctrl,
+  press C for the cockpit view.</div>
+<script>
+  window.addEventListener('error', function () {
+    document.getElementById('fallback').style.display = 'block';
+  }, true);
+</script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
